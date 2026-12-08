@@ -7,396 +7,171 @@
 
 <style>
 :root {
-  --cream: #F8F6EF;
-  --white: #FFFFFF;
-  --sage: #91A58D;
-  --sage-light: #E8EEE5;
-  --pink: #E8B9C2;
-  --pink-light: #F8E9EC;
-  --yellow: #F0D98D;
-  --lavender: #DCD6EB;
-  --text: #343B35;
-  --muted: #92988F;
-  --border: #EAE9E1;
+  --cream:#F8F6EF;
+  --white:#FFFFFF;
+  --sage:#91A58D;
+  --sage-light:#E8EEE5;
+  --pink:#E8B9C2;
+  --pink-light:#F8E9EC;
+  --yellow:#F0D98D;
+  --lavender:#DCD6EB;
+  --text:#343B35;
+  --muted:#92988F;
+  --border:#EAE9E1;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  min-height:100vh;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: var(--cream);
-  color: var(--text);
-  min-height: 100vh;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1000px;margin:auto;padding:22px 18px 110px}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:28px
 }
-
-button, input, select {
-  font: inherit;
+.logo{font: bold 30px Georgia,serif;letter-spacing:2px}
+.subtitle{font-size:11px;color:var(--muted);margin-top:5px}
+.profile{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--pink-light);
+  display:grid;place-items:center;font-size:19px
 }
-
-.app {
-  max-width: 1100px;
-  margin: auto;
-  padding: 22px 18px 100px;
+.page{display:none}
+.page.active{display:block}
+.welcome{margin-bottom:24px}
+.welcome h1{font:normal 26px Georgia,serif;margin-bottom:7px}
+.welcome p,.description{font-size:13px;color:var(--muted);line-height:1.6}
+.inspiration{
+  background:var(--sage-light);padding:17px;
+  border-radius:16px;margin-bottom:25px;
+  line-height:1.6;font:15px Georgia,serif
 }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 28px;
+.section-title{font:19px Georgia,serif;margin-bottom:14px}
+.overview{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;margin-bottom:26px
 }
-
-.logo {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  letter-spacing: 2px;
-  font-weight: bold;
+.overview-card{
+  background:white;padding:16px;border-radius:16px;
+  border:1px solid var(--border)
 }
-
-.subtitle {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 5px;
+.overview-card span{font-size:12px;color:var(--muted)}
+.overview-card h3{font-size:17px;margin-top:9px;overflow-wrap:anywhere}
+.personal{border-top:4px solid var(--pink)}
+.household{border-top:4px solid var(--yellow)}
+.business{border-top:4px solid var(--sage)}
+.savings{border-top:4px solid var(--lavender)}
+.quick-actions,.modules{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:10px;margin-bottom:26px
 }
-
-.profile {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--pink-light);
-  display: grid;
-  place-items: center;
-  font-size: 19px;
+.action,.module{
+  border:1px solid var(--border);border-radius:14px;
+  padding:15px;background:white;text-align:left;color:var(--text)
 }
-
-.welcome {
-  margin-bottom: 24px;
+.action strong,.module strong{display:block;margin-bottom:6px}
+.action small,.module small{font-size:11px;color:var(--muted)}
+.module{min-height:115px;border:0;padding:18px}
+.module .symbol{font-size:23px;margin-bottom:12px}
+.module strong{font:16px Georgia,serif}
+.module:nth-child(1){background:var(--sage-light)}
+.module:nth-child(2){background:var(--pink-light)}
+.module:nth-child(3){background:#F7F0D9}
+.module:nth-child(4){background:#E9E4F1}
+.module:nth-child(5){background:#F4E7DF}
+.module:nth-child(6){background:#E9EDE8}
+.page-head{margin:20px 0}
+.back{border:0;background:none;color:var(--muted);margin-bottom:18px}
+.page h2{font:normal 26px Georgia,serif;margin-bottom:8px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.primary{
+  border:0;background:var(--sage);color:white;
+  padding:13px 17px;border-radius:12px;font-weight:bold
 }
-
-.welcome h1 {
-  font-family: Georgia, serif;
-  font-size: 26px;
-  font-weight: normal;
-  margin-bottom: 7px;
+.secondary{
+  border:1px solid var(--border);background:white;
+  color:var(--text);padding:12px 15px;border-radius:12px
 }
-
-.welcome p {
-  color: var(--muted);
-  font-size: 13px;
+.records{display:grid;gap:11px}
+.record{
+  background:white;border:1px solid var(--border);
+  border-radius:14px;padding:15px
 }
-
-.inspiration {
-  background: var(--sage-light);
-  padding: 17px;
-  border-radius: 16px;
-  margin-bottom: 24px;
-  line-height: 1.6;
-  font-family: Georgia, serif;
-  font-size: 15px;
+.record-top{display:flex;justify-content:space-between;gap:10px}
+.record h3{font:17px Georgia,serif;overflow-wrap:anywhere}
+.record p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5;white-space:pre-wrap}
+.record small{font-size:11px;color:var(--muted)}
+.record-actions{display:flex;gap:8px;margin-top:13px}
+.record-actions button{
+  border:1px solid var(--border);background:#fff;
+  padding:8px 12px;border-radius:9px;font-size:12px
 }
-
-.section-title {
-  font-family: Georgia, serif;
-  font-size: 19px;
-  margin-bottom: 14px;
+.empty{
+  text-align:center;background:white;
+  border:1px dashed var(--border);border-radius:16px;
+  padding:35px 15px;color:var(--muted);
+  font-size:13px;line-height:1.8
 }
-
-.overview {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-bottom: 26px;
+.floating-add{
+  position:fixed;right:20px;bottom:88px;
+  border:0;border-radius:50px;padding:15px 20px;
+  background:var(--sage);color:white;
+  box-shadow:0 5px 20px #0002;font-weight:bold;z-index:4
 }
-
-.overview-card {
-  background: var(--white);
-  padding: 16px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fffffff2;border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;
+  padding:12px 5px;z-index:5
 }
-
-.overview-card span {
-  font-size: 12px;
-  color: var(--muted);
+.bottom-nav button{
+  border:0;background:none;color:var(--muted);
+  font-size:10px
 }
-
-.overview-card h3 {
-  font-size: 19px;
-  margin-top: 9px;
+.bottom-nav button span{display:block;font-size:19px;margin-bottom:4px}
+.bottom-nav button.selected{color:var(--sage);font-weight:bold}
+.modal{
+  display:none;position:fixed;inset:0;background:#0006;
+  z-index:10;align-items:center;justify-content:center;padding:16px
 }
-
-.personal { border-top: 4px solid var(--pink); }
-.household { border-top: 4px solid var(--yellow); }
-.business { border-top: 4px solid var(--sage); }
-.savings { border-top: 4px solid var(--lavender); }
-
-.quick-actions {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-bottom: 27px;
+.modal.show{display:flex}
+.modal-content{
+  background:var(--cream);width:100%;max-width:440px;
+  padding:22px;border-radius:20px;
+  max-height:90vh;overflow:auto
 }
-
-.action {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 14px;
-  text-align: left;
-  cursor: pointer;
-  color: var(--text);
+.modal-content h3{font:22px Georgia,serif;margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;margin-bottom:7px}
+.field input,.field textarea,.field select{
+  width:100%;padding:13px;border:1px solid var(--border);
+  background:white;border-radius:10px;outline:none;color:var(--text)
 }
-
-.action strong {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 5px;
+.field textarea{min-height:100px;resize:vertical}
+.submit{
+  width:100%;padding:14px;border:0;
+  background:var(--sage);color:white;
+  border-radius:12px;font-weight:bold
 }
-
-.action small {
-  color: var(--muted);
-  font-size: 11px;
+.cancel{
+  width:100%;padding:12px;border:0;
+  background:transparent;color:var(--muted)
 }
-
-.modules {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.module {
-  border: none;
-  border-radius: 16px;
-  padding: 18px 15px;
-  min-height: 115px;
-  text-align: left;
-  cursor: pointer;
-  color: var(--text);
-}
-
-.module .symbol {
-  font-size: 23px;
-  margin-bottom: 12px;
-}
-
-.module strong {
-  display: block;
-  font-family: Georgia, serif;
-  font-size: 16px;
-}
-
-.module small {
-  display: block;
-  font-size: 11px;
-  margin-top: 5px;
-  opacity: .7;
-}
-
-.module:nth-child(1) { background: var(--sage-light); }
-.module:nth-child(2) { background: var(--pink-light); }
-.module:nth-child(3) { background: #F7F0D9; }
-.module:nth-child(4) { background: #E9E4F1; }
-.module:nth-child(5) { background: #F4E7DF; }
-.module:nth-child(6) { background: #E9EDE8; }
-
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
-
-.back {
-  background: none;
-  border: none;
-  color: var(--muted);
-  margin-bottom: 20px;
-  cursor: pointer;
-}
-
-.page h2 {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-weight: normal;
-  margin-bottom: 10px;
-}
-
-.page-description {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 25px;
-  line-height: 1.6;
-}
-
-.empty {
-  text-align: center;
-  background: white;
-  border: 1px dashed var(--border);
-  border-radius: 16px;
-  padding: 35px 15px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.floating-add {
-  position: fixed;
-  right: 22px;
-  bottom: 25px;
-  border: none;
-  border-radius: 50px;
-  padding: 15px 20px;
-  background: var(--sage);
-  color: white;
-  box-shadow: 0 5px 20px #0002;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #FFFFFFF2;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-around;
-  padding: 12px 5px;
-  z-index: 5;
-}
-
-.bottom-nav button {
-  border: none;
-  background: none;
-  color: var(--muted);
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.bottom-nav button span {
-  display: block;
-  font-size: 19px;
-  margin-bottom: 4px;
-}
-
-.bottom-nav button.selected {
-  color: var(--sage);
-  font-weight: bold;
-}
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #0006;
-  z-index: 10;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.modal.show {
-  display: flex;
-}
-
-.modal-content {
-  background: var(--cream);
-  width: 100%;
-  max-width: 420px;
-  padding: 23px;
-  border-radius: 20px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.modal-content h3 {
-  font-family: Georgia, serif;
-  font-size: 22px;
-  margin-bottom: 20px;
-}
-
-.field {
-  margin-bottom: 14px;
-}
-
-.field label {
-  display: block;
-  font-size: 12px;
-  margin-bottom: 7px;
-}
-
-.field input, .field select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 10px;
-  outline: none;
-}
-
-.submit {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  background: var(--sage);
-  color: white;
-  border-radius: 12px;
-  cursor: pointer;
-  margin-top: 5px;
-}
-
-.cancel {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.transaction {
-  background: white;
-  border: 1px solid var(--border);
-  padding: 14px;
-  border-radius: 12px;
-  margin-bottom: 10px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 13px;
-}
-
-.transaction small {
-  display: block;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-@media (min-width: 700px) {
-  .overview {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .modules {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .quick-actions {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .bottom-nav {
-    display: none;
-  }
+@media(min-width:700px){
+  .overview{grid-template-columns:repeat(4,1fr)}
+  .modules{grid-template-columns:repeat(3,1fr)}
+  .quick-actions{grid-template-columns:repeat(4,1fr)}
+  .bottom-nav{display:none}
+  .floating-add{bottom:25px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="app">
 
 <header>
@@ -408,7 +183,6 @@ header {
 </header>
 
 <main id="homePage" class="page active">
-
   <section class="welcome">
     <h1>Hello, Intan ♡</h1>
     <p id="todayDate"></p>
@@ -420,354 +194,407 @@ header {
   </div>
 
   <h2 class="section-title">My Overview</h2>
-
   <section class="overview">
     <div class="overview-card personal">
-      <span>Uang Pribadi</span>
-      <h3 id="personalBalance">Rp0</h3>
+      <span>Uang Pribadi</span><h3 id="personalBalance">Rp0</h3>
     </div>
     <div class="overview-card household">
-      <span>Uang Bersama</span>
-      <h3 id="householdBalance">Rp0</h3>
+      <span>Uang Bersama</span><h3 id="householdBalance">Rp0</h3>
     </div>
     <div class="overview-card business">
-      <span>Uang Bisnis</span>
-      <h3 id="businessBalance">Rp0</h3>
+      <span>Uang Bisnis</span><h3 id="businessBalance">Rp0</h3>
     </div>
     <div class="overview-card savings">
-      <span>Tabungan</span>
-      <h3 id="savingsBalance">Rp0</h3>
+      <span>Tabungan</span><h3 id="savingsBalance">Rp0</h3>
     </div>
   </section>
 
   <h2 class="section-title">Quick Actions</h2>
-
   <section class="quick-actions">
-    <button class="action" onclick="openTransaction('income')">
-      <strong>＋ Pemasukan</strong>
-      <small>Catat uang masuk</small>
+    <button class="action" onclick="openForm('finance')">
+      <strong>＋ Pemasukan</strong><small>Catat uang masuk</small>
     </button>
-    <button class="action" onclick="openTransaction('expense')">
-      <strong>－ Pengeluaran</strong>
-      <small>Catat uang keluar</small>
+    <button class="action" onclick="openForm('finance','expense')">
+      <strong>－ Pengeluaran</strong><small>Catat uang keluar</small>
     </button>
     <button class="action" onclick="showPage('journal')">
-      <strong>♡ Journal</strong>
-      <small>Tulis cerita hari ini</small>
+      <strong>♡ Journal</strong><small>Tulis cerita hari ini</small>
     </button>
     <button class="action" onclick="showPage('life')">
-      <strong>✧ My Planner</strong>
-      <small>Atur aktivitas</small>
+      <strong>✧ My Planner</strong><small>Atur aktivitas</small>
     </button>
   </section>
 
   <h2 class="section-title">My Space</h2>
-
   <section class="modules">
     <button class="module" onclick="showPage('journal')">
-      <div class="symbol">♡</div>
-      <strong>My Journal</strong>
+      <div class="symbol">♡</div><strong>My Journal</strong>
       <small>Thoughts, feelings & memories</small>
     </button>
-
     <button class="module" onclick="showPage('life')">
-      <div class="symbol">✧</div>
-      <strong>My Life</strong>
+      <div class="symbol">✧</div><strong>My Life</strong>
       <small>Plans, habits & goals</small>
     </button>
-
     <button class="module" onclick="showPage('business')">
-      <div class="symbol">⌂</div>
-      <strong>My Business</strong>
+      <div class="symbol">⌂</div><strong>My Business</strong>
       <small>Projects & customers</small>
     </button>
-
     <button class="module" onclick="showPage('finance')">
-      <div class="symbol">♡</div>
-      <strong>My Finance</strong>
+      <div class="symbol">♡</div><strong>My Finance</strong>
       <small>Money & financial records</small>
     </button>
-
     <button class="module" onclick="showPage('archive')">
-      <div class="symbol">▤</div>
-      <strong>My Archive</strong>
+      <div class="symbol">▤</div><strong>My Archive</strong>
       <small>Notes, ideas & documents</small>
     </button>
-
-    <button class="module" onclick="showPage('journal')">
-      <div class="symbol">☼</div>
-      <strong>My Memories</strong>
+    <button class="module" onclick="showPage('archive')">
+      <div class="symbol">☼</div><strong>My Memories</strong>
       <small>Little moments of life</small>
     </button>
   </section>
-
 </main>
 
 <section id="journalPage" class="page">
   <button class="back" onclick="showPage('home')">← Back Home</button>
   <h2>My Journal ♡</h2>
-  <p class="page-description">A little space to write, reflect and remember.</p>
-  <div class="empty">Belum ada journal.<br>Mulai tulis cerita pertamamu nanti.</div>
+  <p class="description">Thoughts, feelings and little moments of your life.</p>
+  <div class="toolbar">
+    <button class="primary" onclick="openForm('journal')">＋ Write Journal</button>
+  </div>
+  <div id="journalRecords" class="records"></div>
 </section>
 
 <section id="lifePage" class="page">
   <button class="back" onclick="showPage('home')">← Back Home</button>
   <h2>My Life ✧</h2>
-  <p class="page-description">Plan your days, build habits and grow at your own pace.</p>
-  <div class="empty">Belum ada aktivitas.<br>Ruang untuk rencana dan tujuanmu.</div>
+  <p class="description">Tasks, plans, habits and personal goals.</p>
+  <div class="toolbar">
+    <button class="primary" onclick="openForm('life')">＋ Add Activity</button>
+  </div>
+  <div id="lifeRecords" class="records"></div>
 </section>
 
 <section id="businessPage" class="page">
   <button class="back" onclick="showPage('home')">← Back Home</button>
   <h2>My Business ⌂</h2>
-  <p class="page-description">Manage all your business units in one place.</p>
-  <div class="empty">Belum ada data bisnis.<br>Dashboard bisnis akan dibangun pada tahap berikutnya.</div>
+  <p class="description">Manage your business units, customers and orders.</p>
+  <div class="toolbar">
+    <button class="primary" onclick="openForm('business')">＋ Add Business Data</button>
+  </div>
+  <div id="businessRecords" class="records"></div>
 </section>
 
 <section id="financePage" class="page">
   <button class="back" onclick="showPage('home')">← Back Home</button>
   <h2>My Finance ♡</h2>
-  <p class="page-description">Your money, organized with care.</p>
-  <div id="transactionList">
-    <div class="empty">Belum ada transaksi.<br>Mulai dengan mencatat transaksi pertamamu.</div>
+  <p class="description">Your money, organized with care.</p>
+  <div class="toolbar">
+    <button class="primary" onclick="openForm('finance')">＋ Add Transaction</button>
   </div>
+  <div id="financeRecords" class="records"></div>
 </section>
 
 <section id="archivePage" class="page">
   <button class="back" onclick="showPage('home')">← Back Home</button>
   <h2>My Archive ▤</h2>
-  <p class="page-description">Keep your important notes, ideas and memories.</p>
-  <div class="empty">Belum ada arsip.<br>Semua catatan pentingmu akan tersimpan di sini.</div>
+  <p class="description">Keep your discussions, ideas, notes and documents.</p>
+  <div class="toolbar">
+    <button class="primary" onclick="openForm('archive')">＋ Add Archive</button>
+  </div>
+  <div id="archiveRecords" class="records"></div>
 </section>
 
 </div>
 
-<button class="floating-add" onclick="openTransaction()">
-  ＋ Quick Add
-</button>
+<button class="floating-add" onclick="openForm('finance')">＋ Quick Add</button>
 
 <nav class="bottom-nav">
-  <button class="selected" onclick="showPage('home')">
-    <span>⌂</span>Home
-  </button>
-  <button onclick="showPage('journal')">
-    <span>♡</span>Journal
-  </button>
-  <button onclick="showPage('life')">
-    <span>✧</span>Life
-  </button>
-  <button onclick="showPage('business')">
-    <span>▣</span>Business
-  </button>
-  <button onclick="showPage('finance')">
-    <span>◉</span>Finance
-  </button>
+  <button class="selected" onclick="showPage('home')"><span>⌂</span>Home</button>
+  <button onclick="showPage('journal')"><span>♡</span>Journal</button>
+  <button onclick="showPage('life')"><span>✧</span>Life</button>
+  <button onclick="showPage('business')"><span>▣</span>Business</button>
+  <button onclick="showPage('finance')"><span>◉</span>Finance</button>
 </nav>
 
-<div class="modal" id="transactionModal">
+<div class="modal" id="dataModal">
   <div class="modal-content">
-    <h3>Quick Add ♡</h3>
-
-    <form id="transactionForm">
-      <div class="field">
-        <label>Jenis transaksi</label>
-        <select id="type">
-          <option value="income">Pemasukan</option>
-          <option value="expense">Pengeluaran</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Area keuangan</label>
-        <select id="area">
-          <option value="personal">Uang Pribadi</option>
-          <option value="household">Uang Bersama</option>
-          <option value="business">Uang Bisnis</option>
-          <option value="savings">Tabungan</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Jumlah (Rp)</label>
-        <input type="number" id="amount" min="1" placeholder="Contoh: 50000" required>
-      </div>
-
-      <div class="field">
-        <label>Keterangan</label>
-        <input type="text" id="description" placeholder="Contoh: Makan siang" required>
-      </div>
-
-      <div class="field">
-        <label>Tanggal</label>
-        <input type="date" id="date" required>
-      </div>
-
-      <button class="submit" type="submit">Simpan Transaksi</button>
-      <button class="cancel" type="button" onclick="closeTransaction()">Batal</button>
+    <h3 id="modalTitle">Add Data</h3>
+    <form id="dataForm">
+      <div id="formFields"></div>
+      <button class="submit" type="submit">Save Data</button>
+      <button class="cancel" type="button" onclick="closeForm()">Cancel</button>
     </form>
   </div>
 </div>
 
 <script>
-const storageKey = "ntaan_transactions_v1";
+const KEY = "ntaan_data_v2";
 
-let transactions = JSON.parse(
-  localStorage.getItem(storageKey) || "[]"
-);
+let database = JSON.parse(localStorage.getItem(KEY) || "{}");
 
-function formatRupiah(value) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0
-  }).format(value);
-}
-
-function showDate() {
-  const today = new Date();
-  document.getElementById("todayDate").textContent =
-    today.toLocaleDateString("id-ID", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
-}
-
-function showPage(name) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  const selected = document.getElementById(name + "Page");
-  if (selected) selected.classList.add("active");
-
-  document.querySelectorAll(".bottom-nav button").forEach(button => {
-    button.classList.remove("selected");
-  });
-
-  const navIndex = {
-    home: 0,
-    journal: 1,
-    life: 2,
-    business: 3,
-    finance: 4
-  };
-
-  const index = navIndex[name];
-  if (index !== undefined) {
-    document.querySelectorAll(".bottom-nav button")[index]
-      .classList.add("selected");
-  }
-}
-
-function openTransaction(type) {
-  document.getElementById("transactionModal").classList.add("show");
-
-  if (type) {
-    document.getElementById("type").value = type;
-  }
-
-  document.getElementById("date").value =
-    new Date().toISOString().slice(0, 10);
-}
-
-function closeTransaction() {
-  document.getElementById("transactionModal").classList.remove("show");
-  document.getElementById("transactionForm").reset();
-}
-
-document.getElementById("transactionForm")
-.addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  const transaction = {
-    id: crypto.randomUUID(),
-    type: document.getElementById("type").value,
-    area: document.getElementById("area").value,
-    amount: Number(document.getElementById("amount").value),
-    description: document.getElementById("description").value.trim(),
-    date: document.getElementById("date").value
-  };
-
-  if (!transaction.amount || transaction.amount <= 0 ||
-      !transaction.description || !transaction.date) {
-    alert("Periksa kembali data transaksimu.");
-    return;
-  }
-
-  transactions.push(transaction);
-
-  localStorage.setItem(
-    storageKey,
-    JSON.stringify(transactions)
-  );
-
-  closeTransaction();
-  renderTransactions();
+["journal","life","business","finance","archive"].forEach(key=>{
+  if(!Array.isArray(database[key])) database[key]=[];
 });
 
-function calculateBalance(area) {
-  return transactions
-    .filter(item => item.area === area)
-    .reduce((total, item) => {
-      return total + (
-        item.type === "income"
-          ? item.amount
-          : -item.amount
-      );
-    }, 0);
+let currentModule = "";
+let editingId = null;
+
+function saveDatabase(){
+  localStorage.setItem(KEY,JSON.stringify(database));
+  renderAll();
 }
 
-function renderTransactions() {
-  document.getElementById("personalBalance").textContent =
-    formatRupiah(calculateBalance("personal"));
-
-  document.getElementById("householdBalance").textContent =
-    formatRupiah(calculateBalance("household"));
-
-  document.getElementById("businessBalance").textContent =
-    formatRupiah(calculateBalance("business"));
-
-  document.getElementById("savingsBalance").textContent =
-    formatRupiah(calculateBalance("savings"));
-
-  const list = document.getElementById("transactionList");
-
-  if (transactions.length === 0) {
-    list.innerHTML =
-      '<div class="empty">Belum ada transaksi.<br>Mulai dengan mencatat transaksi pertamamu.</div>';
-    return;
-  }
-
-  list.innerHTML = [...transactions]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .map(item => `
-      <div class="transaction">
-        <div>
-          <strong>${escapeHTML(item.description)}</strong>
-          <small>${item.date} · ${item.area}</small>
-        </div>
-        <strong style="color:${item.type === "income" ? "#718E70" : "#C17C89"}">
-          ${item.type === "income" ? "+" : "-"}${formatRupiah(item.amount)}
-        </strong>
-      </div>
-    `).join("");
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
 
-showDate();
-renderTransactions();
-</script>
+function rupiah(value){
+  return new Intl.NumberFormat("id-ID",{
+    style:"currency",currency:"IDR",maximumFractionDigits:0
+  }).format(value || 0);
+}
 
+function showDate(){
+  document.getElementById("todayDate").textContent =
+    new Date().toLocaleDateString("id-ID",{
+      weekday:"long",day:"numeric",month:"long",year:"numeric"
+    });
+}
+
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(name+"Page").classList.add("active");
+
+  const navIndex={home:0,journal:1,life:2,business:3,finance:4};
+  document.querySelectorAll(".bottom-nav button").forEach((b,i)=>{
+    b.classList.toggle("selected",i===navIndex[name]);
+  });
+  renderAll();
+}
+
+function field(label,name,type="text",required=true,options=null){
+  let control="";
+  if(options){
+    control=`<select name="${name}" ${required?"required":""}>
+      ${options.map(o=>`<option value="${escapeHTML(o.value)}">${escapeHTML(o.label)}</option>`).join("")}
+    </select>`;
+  }else if(type==="textarea"){
+    control=`<textarea name="${name}" ${required?"required":""}></textarea>`;
+  }else{
+    control=`<input name="${name}" type="${type}" ${required?"required":""}>`;
+  }
+  return `<div class="field"><label>${label}</label>${control}</div>`;
+}
+
+function openForm(module,type=null,id=null){
+  currentModule=module;
+  editingId=id;
+  const old=id ? database[module].find(x=>x.id===id) : null;
+  const fields=document.getElementById("formFields");
+  let html="";
+
+  if(module==="journal"){
+    html+=field("Judul cerita","title");
+    html+=field("Tanggal","date","date");
+    html+=field("Mood","mood","text",true,[
+      {value:"Senang",label:"Senang"},
+      {value:"Baik",label:"Baik"},
+      {value:"Biasa saja",label:"Biasa saja"},
+      {value:"Sedih",label:"Sedih"},
+      {value:"Lelah",label:"Lelah"}
+    ]);
+    html+=field("Aktivitas","activity","text",false);
+    html+=field("Cerita","detail","textarea");
+  }
+
+  if(module==="life"){
+    html+=field("Nama kegiatan / tugas","title");
+    html+=field("Tanggal","date","date");
+    html+=field("Kategori","category","text",true,[
+      {value:"To-do",label:"To-do"},
+      {value:"Habit",label:"Habit"},
+      {value:"Goal",label:"Goal"},
+      {value:"Personal Project",label:"Personal Project"}
+    ]);
+    html+=field("Prioritas","priority","text",true,[
+      {value:"Normal",label:"Normal"},
+      {value:"Penting",label:"Penting"},
+      {value:"Urgent",label:"Urgent"}
+    ]);
+    html+=field("Catatan","detail","textarea",false);
+  }
+
+  if(module==="business"){
+    html+=field("Jenis data","kind","text",true,[
+      {value:"Unit Bisnis",label:"Unit Bisnis"},
+      {value:"Pelanggan",label:"Pelanggan"},
+      {value:"Pesanan",label:"Pesanan"},
+      {value:"Ide Bisnis",label:"Ide Bisnis"}
+    ]);
+    html+=field("Nama / Judul","title");
+    html+=field("Unit terkait","unit","text",false);
+    html+=field("Tanggal","date","date",false);
+    html+=field("Status","status","text",true,[
+      {value:"Baru",label:"Baru"},
+      {value:"Proses",label:"Proses"},
+      {value:"Selesai",label:"Selesai"},
+      {value:"Ditunda",label:"Ditunda"}
+    ]);
+    html+=field("Catatan","detail","textarea",false);
+  }
+
+  if(module==="finance"){
+    html+=field("Jenis transaksi","type","text",true,[
+      {value:"income",label:"Pemasukan"},
+      {value:"expense",label:"Pengeluaran"}
+    ]);
+    html+=field("Area keuangan","area","text",true,[
+      {value:"personal",label:"Uang Pribadi"},
+      {value:"household",label:"Uang Bersama"},
+      {value:"business",label:"Uang Bisnis"},
+      {value:"savings",label:"Tabungan"}
+    ]);
+    html+=field("Jumlah (Rp)","amount","number");
+    html+=field("Keterangan","title");
+    html+=field("Kategori","category","text",false);
+    html+=field("Tanggal","date","date");
+  }
+
+  if(module==="archive"){
+    html+=field("Judul","title");
+    html+=field("Kategori","category","text",true,[
+      {value:"Discussion Archive",label:"Discussion Archive"},
+      {value:"Memories",label:"Memories"},
+      {value:"Ideas & Notes",label:"Ideas & Notes"},
+      {value:"Documents",label:"Documents"}
+    ]);
+    html+=field("Tanggal","date","date");
+    html+=field("Isi catatan","detail","textarea");
+  }
+
+  fields.innerHTML=html;
+  document.getElementById("modalTitle").textContent=
+    old ? "Edit Data" : "Add "+module.charAt(0).toUpperCase()+module.slice(1);
+
+  const form=document.getElementById("dataForm");
+  Object.entries(old || {}).forEach(([key,value])=>{
+    const input=form.elements.namedItem(key);
+    if(input && value!==undefined) input.value=value;
+  });
+
+  if(!old){
+    const dateInput=form.elements.namedItem("date");
+    if(dateInput) dateInput.value=new Date().toISOString().slice(0,10);
+    const typeInput=form.elements.namedItem("type");
+    if(typeInput && type) typeInput.value=type;
+  }
+
+  document.getElementById("dataModal").classList.add("show");
+}
+
+function closeForm(){
+  document.getElementById("dataModal").classList.remove("show");
+  document.getElementById("dataForm").reset();
+  editingId=null;
+}
+
+document.getElementById("dataForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const formData=new FormData(this);
+  const item=Object.fromEntries(formData.entries());
+
+  if(currentModule==="finance"){
+    item.amount=Number(item.amount);
+    if(!Number.isFinite(item.amount) || item.amount<=0){
+      alert("Jumlah transaksi harus lebih dari nol.");
+      return;
+    }
+  }
+
+  if(editingId){
+    const index=database[currentModule].findIndex(x=>x.id===editingId);
+    if(index!==-1) database[currentModule][index]={...database[currentModule][index],...item};
+  }else{
+    item.id=crypto.randomUUID();
+    item.createdAt=new Date().toISOString();
+    database[currentModule].push(item);
+  }
+
+  closeForm();
+  saveDatabase();
+});
+
+function deleteRecord(module,id){
+  if(!confirm("Yakin ingin menghapus data ini?")) return;
+  database[module]=database[module].filter(x=>x.id!==id);
+  saveDatabase();
+}
+
+function renderModule(module){
+  const target=document.getElementById(module+"Records");
+  const records=[...database[module]].sort((a,b)=>
+    (b.date||"").localeCompare(a.date||"")
+  );
+
+  if(!records.length){
+    target.innerHTML='<div class="empty">Belum ada data.<br>Tekan tombol tambah untuk mulai mencatat.</div>';
+    return;
+  }
+
+  target.innerHTML=records.map(item=>{
+    let meta=item.date||"";
+    if(module==="journal") meta+=" · "+(item.mood||"");
+    if(module==="life") meta+=" · "+(item.category||"");
+    if(module==="business") meta+=" · "+(item.kind||"")+" · "+(item.status||"");
+    if(module==="finance") meta+=" · "+(item.type==="income"?"Pemasukan":"Pengeluaran");
+    if(module==="archive") meta+=" · "+(item.category||"");
+
+    let detail=item.detail||"";
+    if(module==="journal") detail+="\nMood: "+(item.mood||"")+"\nAktivitas: "+(item.activity||"");
+    if(module==="life") detail+="\nPrioritas: "+(item.priority||"");
+    if(module==="business") detail+="\nUnit: "+(item.unit||"");
+    if(module==="finance") detail=(item.category||"Tanpa kategori")+" · "+rupiah(item.amount);
+    if(module==="archive") detail=item.detail||"";
+
+    const amount=module==="finance"
+      ? `<p style="color:${item.type==="income"?"#718E70":"#C17C89"};font-weight:bold">${item.type==="income"?"+":"-"}${rupiah(item.amount)}</p>`
+      : "";
+
+    return `<article class="record">
+      <div class="record-top">
+        <div>
+          <h3>${escapeHTML(item.title||"Tanpa judul")}</h3>
+          <small>${escapeHTML(meta)}</small>
+        </div>
+      </div>
+      ${amount}
+      <p>${escapeHTML(detail)}</p>
+      <div class="record-actions">
+        <button onclick="openForm('${module}',null,'${item.id}')">Edit</button>
+        <button onclick="deleteRecord('${module}','${item.id}')">Hapus</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function calculate(area){
+  return database.finance
+    .filter(x=>x.area===area)
+    .reduce((sum,x)=>sum+(x.type==="income"?x.amount:-x.amount),0);
+}
+
+function renderAll(){
+  ["journal","life","business","finance","archive"].forEach(renderModule);
+  document.getElementById("personalBalance").textContent=rupiah(calculate("personal"));
+  document.getElementById("householdBalance").textContent=rupiah(calculate("household"));
+  document.getElementById("businessBalance").textContent=rupiah(calculate("business"));
+  document.getElementById("savingsBalance").textContent=rupiah(calculate("savings"));
+}
+
+showDate();
+renderAll();
+</script>
 </body>
 </html>
