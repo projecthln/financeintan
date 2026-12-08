@@ -1,600 +1,65 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NTAAN 𐙚</title>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTAAN 𐙚 — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Cormorant+Garamond:ital,wght@1,500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --cream:#F8F6EF;
-  --white:#FFFFFF;
-  --sage:#91A58D;
-  --sage-light:#E8EEE5;
-  --pink:#E8B9C2;
-  --pink-light:#F8E9EC;
-  --yellow:#F0D98D;
-  --lavender:#DCD6EB;
-  --text:#343B35;
-  --muted:#92988F;
-  --border:#EAE9E1;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:var(--cream);
-  color:var(--text);
-  min-height:100vh;
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{max-width:1000px;margin:auto;padding:22px 18px 110px}
-header{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:28px
-}
-.logo{font: bold 30px Georgia,serif;letter-spacing:2px}
-.subtitle{font-size:11px;color:var(--muted);margin-top:5px}
-.profile{
-  width:42px;height:42px;border-radius:50%;
-  background:var(--pink-light);
-  display:grid;place-items:center;font-size:19px
-}
-.page{display:none}
-.page.active{display:block}
-.welcome{margin-bottom:24px}
-.welcome h1{font:normal 26px Georgia,serif;margin-bottom:7px}
-.welcome p,.description{font-size:13px;color:var(--muted);line-height:1.6}
-.inspiration{
-  background:var(--sage-light);padding:17px;
-  border-radius:16px;margin-bottom:25px;
-  line-height:1.6;font:15px Georgia,serif
-}
-.section-title{font:19px Georgia,serif;margin-bottom:14px}
-.overview{
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:12px;margin-bottom:26px
-}
-.overview-card{
-  background:white;padding:16px;border-radius:16px;
-  border:1px solid var(--border)
-}
-.overview-card span{font-size:12px;color:var(--muted)}
-.overview-card h3{font-size:17px;margin-top:9px;overflow-wrap:anywhere}
-.personal{border-top:4px solid var(--pink)}
-.household{border-top:4px solid var(--yellow)}
-.business{border-top:4px solid var(--sage)}
-.savings{border-top:4px solid var(--lavender)}
-.quick-actions,.modules{
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:10px;margin-bottom:26px
-}
-.action,.module{
-  border:1px solid var(--border);border-radius:14px;
-  padding:15px;background:white;text-align:left;color:var(--text)
-}
-.action strong,.module strong{display:block;margin-bottom:6px}
-.action small,.module small{font-size:11px;color:var(--muted)}
-.module{min-height:115px;border:0;padding:18px}
-.module .symbol{font-size:23px;margin-bottom:12px}
-.module strong{font:16px Georgia,serif}
-.module:nth-child(1){background:var(--sage-light)}
-.module:nth-child(2){background:var(--pink-light)}
-.module:nth-child(3){background:#F7F0D9}
-.module:nth-child(4){background:#E9E4F1}
-.module:nth-child(5){background:#F4E7DF}
-.module:nth-child(6){background:#E9EDE8}
-.page-head{margin:20px 0}
-.back{border:0;background:none;color:var(--muted);margin-bottom:18px}
-.page h2{font:normal 26px Georgia,serif;margin-bottom:8px}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
-.primary{
-  border:0;background:var(--sage);color:white;
-  padding:13px 17px;border-radius:12px;font-weight:bold
-}
-.secondary{
-  border:1px solid var(--border);background:white;
-  color:var(--text);padding:12px 15px;border-radius:12px
-}
-.records{display:grid;gap:11px}
-.record{
-  background:white;border:1px solid var(--border);
-  border-radius:14px;padding:15px
-}
-.record-top{display:flex;justify-content:space-between;gap:10px}
-.record h3{font:17px Georgia,serif;overflow-wrap:anywhere}
-.record p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5;white-space:pre-wrap}
-.record small{font-size:11px;color:var(--muted)}
-.record-actions{display:flex;gap:8px;margin-top:13px}
-.record-actions button{
-  border:1px solid var(--border);background:#fff;
-  padding:8px 12px;border-radius:9px;font-size:12px
-}
-.empty{
-  text-align:center;background:white;
-  border:1px dashed var(--border);border-radius:16px;
-  padding:35px 15px;color:var(--muted);
-  font-size:13px;line-height:1.8
-}
-.floating-add{
-  position:fixed;right:20px;bottom:88px;
-  border:0;border-radius:50px;padding:15px 20px;
-  background:var(--sage);color:white;
-  box-shadow:0 5px 20px #0002;font-weight:bold;z-index:4
-}
-.bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;
-  background:#fffffff2;border-top:1px solid var(--border);
-  display:flex;justify-content:space-around;
-  padding:12px 5px;z-index:5
-}
-.bottom-nav button{
-  border:0;background:none;color:var(--muted);
-  font-size:10px
-}
-.bottom-nav button span{display:block;font-size:19px;margin-bottom:4px}
-.bottom-nav button.selected{color:var(--sage);font-weight:bold}
-.modal{
-  display:none;position:fixed;inset:0;background:#0006;
-  z-index:10;align-items:center;justify-content:center;padding:16px
-}
-.modal.show{display:flex}
-.modal-content{
-  background:var(--cream);width:100%;max-width:440px;
-  padding:22px;border-radius:20px;
-  max-height:90vh;overflow:auto
-}
-.modal-content h3{font:22px Georgia,serif;margin-bottom:18px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:12px;margin-bottom:7px}
-.field input,.field textarea,.field select{
-  width:100%;padding:13px;border:1px solid var(--border);
-  background:white;border-radius:10px;outline:none;color:var(--text)
-}
-.field textarea{min-height:100px;resize:vertical}
-.submit{
-  width:100%;padding:14px;border:0;
-  background:var(--sage);color:white;
-  border-radius:12px;font-weight:bold
-}
-.cancel{
-  width:100%;padding:12px;border:0;
-  background:transparent;color:var(--muted)
-}
-@media(min-width:700px){
-  .overview{grid-template-columns:repeat(4,1fr)}
-  .modules{grid-template-columns:repeat(3,1fr)}
-  .quick-actions{grid-template-columns:repeat(4,1fr)}
-  .bottom-nav{display:none}
-  .floating-add{bottom:25px}
-}
+:root{--ivory:#F7F3EC;--paper:#FFFEFB;--rose:#B96F70;--rose-soft:#F5E7E5;--sage:#87977B;--sage-soft:#E9EEE5;--beige:#D8BCA5;--ink:#41463D;--muted:#89897F;--line:#E9E2D8;--lav:#EAE5F0;--shadow:0 8px 28px rgba(75,65,52,.055}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:#FBF9F4;border-right:1px solid var(--line);padding:27px 17px;display:flex;flex-direction:column;z-index:5}.brand{padding:0 13px 25px;border-bottom:1px solid var(--line)}.brand-name{font:32px 'DM Serif Display',serif;letter-spacing:1px;color:var(--rose)}.brand-sub{font-size:9px;letter-spacing:1.8px;font-weight:700;color:var(--muted);margin-top:3px}.nav-label{font-size:9px;letter-spacing:1.6px;color:#AAA398;font-weight:700;padding:23px 13px 9px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#77796F;text-align:left;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:13px}.nav button .ico{width:20px;text-align:center;font-size:17px}.nav button.active{background:var(--sage-soft);color:#53654D;font-weight:700}.nav button:hover{background:#F1EDE5}.sidebar-note{margin-top:auto;padding:15px;background:var(--rose-soft);border-radius:13px;font:italic 17px 'Cormorant Garamond',serif;color:#925F60;line-height:1.35}.main{margin-left:244px;padding:30px 34px 60px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:700;text-transform:uppercase}.greeting{font:36px 'DM Serif Display',serif;margin:7px 0 3px}.greeting em{font:italic 29px 'Cormorant Garamond',serif;color:var(--rose)}.subline{color:var(--muted);font-size:12px}.top-actions{display:flex;gap:9px;align-items:center}.icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--rose-soft);color:var(--rose);font:20px 'Cormorant Garamond',serif}.progress-card{background:var(--sage-soft);border:1px solid #DFE7D9;border-radius:16px;padding:16px 19px;display:flex;align-items:center;gap:18px;margin-bottom:22px}.progress-icon{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--sage);font-size:18px}.progress-copy{flex:1}.progress-copy strong{font:20px 'DM Serif Display',serif}.progress-copy small{display:block;color:#73806D;margin-top:3px}.progress-track{height:7px;width:150px;background:#fff;border-radius:20px;overflow:hidden}.progress-track span{display:block;height:100%;width:0;background:var(--sage)}.progress-count{font-size:12px;font-weight:700;color:#65755F;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.9fr);gap:20px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:20px;margin-bottom:18px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.card-title{font:22px 'DM Serif Display',serif;margin:0}.card-kicker{font-size:10px;color:var(--muted);margin-top:4px}.link-btn{border:0;background:transparent;color:var(--rose);font-weight:700;font-size:11px}.calendar-card{padding:21px}.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.month-title{font:23px 'DM Serif Display',serif}.month-controls{display:flex;gap:6px}.month-controls button{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}.view-switch{display:flex;background:#F3F0EA;border-radius:9px;padding:3px;gap:2px}.view-switch button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 9px;border-radius:7px}.view-switch button.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0000000c}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekdays div{text-align:center;font-size:10px;color:#99958B;padding:7px 0;font-weight:700}.day{min-height:68px;border:1px solid transparent;background:#FCFBF8;border-radius:10px;padding:7px 6px;text-align:left;color:var(--ink);position:relative;display:flex;flex-direction:column;gap:7px}.day:hover{border-color:#D8CFC1;background:#fff}.day.muted{opacity:.35}.day.today .day-num{background:var(--rose);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}.day.selected{border:1px solid var(--sage);background:var(--sage-soft)}.day-num{font-size:11px;width:24px;height:24px;display:grid;place-items:center}.dots{display:flex;gap:3px;flex-wrap:wrap;padding-left:3px}.dot{width:5px;height:5px;border-radius:50%;background:var(--sage)}.dot.business{background:var(--rose)}.dot.content{background:var(--beige)}.dot.finance{background:#A69ABF}.legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}.legend i{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--sage)}.legend .l-business{background:var(--rose)}.legend .l-content{background:var(--beige)}.legend .l-finance{background:#A69ABF}.agenda{margin-top:18px;border-top:1px solid var(--line);padding-top:17px}.agenda-date{font:17px 'DM Serif Display',serif;margin-bottom:11px}.empty{border:1px dashed #DED7CC;background:#FCFBF8;border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.empty b{display:block;color:var(--ink);font:17px 'DM Serif Display',serif;margin-bottom:4px}.task-list{display:grid;gap:8px}.task{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fff}.task input{accent-color:var(--sage);width:16px;height:16px}.task-copy{flex:1;min-width:0}.task-copy strong{display:block;font-size:12px;font-weight:600}.task-copy small{color:var(--muted);font-size:10px}.task.done strong{text-decoration:line-through;color:#A6A69D}.tag{font-size:9px;border-radius:20px;padding:5px 8px;background:var(--sage-soft);color:#61735A;white-space:nowrap}.tag.business{background:var(--rose-soft);color:#986364}.tag.content{background:#F1EAE2;color:#92765D}.add-row{display:flex;gap:8px;margin-top:11px}.add-row input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font-size:12px;outline-color:var(--sage)}.primary{border:0;background:var(--rose);color:#fff;border-radius:10px;padding:10px 14px;font-size:11px;font-weight:700}.primary:hover{background:#A65F60}.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quick{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px;text-align:left;color:var(--ink)}.quick:hover{border-color:#CBB9A9;transform:translateY(-1px)}.quick .qico{font-size:18px;display:block;margin-bottom:8px}.quick strong{font-size:11px;display:block}.quick small{font-size:9px;color:var(--muted)}.finance-total{background:#F4EDE4;border-radius:14px;padding:16px;margin-bottom:12px}.finance-total small{color:#81786D;font-size:10px}.finance-total strong{display:block;font:25px 'DM Serif Display',serif;margin-top:5px}.finance-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.finance-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.finance-item .label{font-size:10px;color:var(--muted);display:flex;gap:6px;align-items:center}.finance-item strong{font:17px 'DM Serif Display',serif;display:block;margin-top:8px}.finance-item small{font-size:9px;color:#A5A095}.cashflow{margin-top:15px;border-top:1px solid var(--line);padding-top:14px}.cashflow-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700}.cashflow-empty{margin-top:10px;background:#FCFBF8;border-radius:10px;padding:13px;text-align:center;color:var(--muted);font-size:10px}.upcoming{display:grid;gap:9px}.upcoming-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:11px}.date-box{width:39px;height:42px;border-radius:9px;background:var(--rose-soft);display:grid;place-items:center;color:var(--rose);font-size:10px;font-weight:700;line-height:1.1;text-align:center}.upcoming-item strong{font-size:11px;display:block}.upcoming-item small{font-size:10px;color:var(--muted)}.mobile-nav{display:none}.modal{display:none;position:fixed;inset:0;background:#29291f66;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-box{width:min(420px,100%);background:var(--paper);border-radius:17px;padding:22px;box-shadow:0 20px 70px #0002}.modal-box h3{font:23px 'DM Serif Display',serif;margin:0 0 15px}.field{margin-bottom:12px}.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;outline-color:var(--sage)}.modal-actions{display:flex;gap:8px;margin-top:15px}.modal-actions button{flex:1;padding:11px;border-radius:9px}.ghost{border:1px solid var(--line);background:#fff;color:var(--ink)}.notice{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}.mobile-top{display:none}
+@media(max-width:1050px){.main{padding:25px 22px}.layout{grid-template-columns:minmax(0,1.3fr) minmax(270px,.9fr)}.sidebar{width:215px}.main{margin-left:215px}}
+@media(max-width:780px){.sidebar{display:none}.main{margin:0;padding:20px 14px 100px}.topbar{margin-bottom:18px}.greeting{font-size:30px}.layout{grid-template-columns:1fr;gap:0}.progress-card{padding:13px;gap:10px}.progress-track{width:75px}.calendar-card{padding:15px}.day{min-height:53px;padding:5px 3px;gap:4px}.day-num{font-size:10px;width:21px;height:21px}.weekdays,.days{gap:3px}.card{padding:16px}.right-col{display:grid;grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:8;background:#FFFEFBF2;border-top:1px solid var(--line);justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.mobile-nav button{border:0;background:transparent;color:#85857C;font-size:9px;display:grid;gap:3px;justify-items:center;min-width:48px}.mobile-nav button span{font-size:18px}.mobile-nav button.active{color:var(--sage);font-weight:700}.top-actions .icon-btn{width:35px;height:35px}.avatar{width:35px;height:35px}}
+@media(max-width:380px){.day{min-height:45px}.calendar-toolbar{align-items:flex-start;flex-wrap:wrap}.view-switch{order:3;width:100%;justify-content:center}.progress-count{font-size:10px}}
 </style>
 </head>
-
 <body>
-<div class="app">
-
-<header>
-  <div>
-    <div class="logo">NTAAN <span style="color:#91A58D">𐙚</span></div>
-    <div class="subtitle">A little place for everything that is me.</div>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-name">NTAAN 𐙚</div><div class="brand-sub">MY PERSONAL WORKSPACE</div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active"><span class="ico">⌂</span>Home</button><button><span class="ico">♡</span>My Journal</button><button><span class="ico">▦</span>My Life</button><button><span class="ico">▣</span>My Business</button><button><span class="ico">✧</span>My Content Planner</button><button><span class="ico">◈</span>My Finance</button><button><span class="ico">▤</span>My Archive</button>
+ </nav>
+ <div class="sidebar-note">“Make room for the little things that make life yours.” <span style="font-size:12px">𐙚</span></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><div class="eyebrow" id="todayLabel">YOUR PERSONAL SPACE</div><h1 class="greeting">Hello, Intan <em>♡</em></h1><div class="subline">A little space to organize your everyday life.</div></div><div class="top-actions"><button class="icon-btn" title="Notifications">♧</button><div class="avatar">I</div></div></header>
+ <section class="progress-card"><div class="progress-icon">✧</div><div class="progress-copy"><strong id="progressTitle">Your day, at your pace.</strong><small id="progressSub">Add a task to start your daily progress.</small></div><div class="progress-track"><span id="progressBar"></span></div><div class="progress-count" id="progressCount">0 / 0 done</div></section>
+ <div class="layout">
+  <div class="left-col">
+   <section class="card calendar-card">
+    <div class="calendar-toolbar"><div><div class="eyebrow">PLAN YOUR DAYS</div><div class="month-title" id="monthTitle">Month Year</div></div><div class="view-switch"><button class="active" data-view="month">Month</button><button data-view="week">Week</button><button data-view="day">Day</button></div><div class="month-controls"><button id="prevMonth" aria-label="Previous">‹</button><button id="todayBtn">Today</button><button id="nextMonth" aria-label="Next">›</button></div></div>
+    <div class="weekdays"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div><div class="days" id="calendarDays"></div>
+    <div class="legend"><span><i></i>Personal & Life</span><span><i class="l-business"></i>Business</span><span><i class="l-content"></i>Content</span><span><i class="l-finance"></i>Finance</span></div>
+    <div class="agenda"><div class="agenda-date" id="agendaDate">Selected day</div><div id="agendaList" class="empty"><b>Your day is open.</b>No activities scheduled for this date yet.</div><div class="add-row"><input id="quickTask" placeholder="Add a task for this date…"><button class="primary" id="addTask">＋ Add</button></div></div>
+   </section>
+   <section class="card"><div class="card-head"><div><h2 class="card-title">Today's To-do List</h2><div class="card-kicker">A gentle plan for what matters today.</div></div><button class="link-btn" id="addToday">＋ Add task</button></div><div id="todayTasks" class="task-list"></div></section>
   </div>
-  <div class="profile">♡</div>
-</header>
-
-<main id="homePage" class="page active">
-  <section class="welcome">
-    <h1>Hello, Intan ♡</h1>
-    <p id="todayDate"></p>
-  </section>
-
-  <div class="inspiration">
-    "Little by little, a little becomes a lot."
-    <br><small>Take your time. You're building your own story.</small>
+  <div class="right-col">
+   <section class="card"><div class="card-head"><div><h2 class="card-title">Quick Access</h2><div class="card-kicker">Your everyday shortcuts.</div></div></div><div class="quick-grid"><button class="quick" data-action="expense"><span class="qico" style="color:var(--rose)">↘</span><strong>Add Expense</strong><small>Record money out</small></button><button class="quick" data-action="income"><span class="qico" style="color:var(--sage)">↗</span><strong>Add Income</strong><small>Record money in</small></button><button class="quick" data-action="journal"><span class="qico" style="color:var(--rose)">♡</span><strong>Write Journal</strong><small>Capture a little moment</small></button><button class="quick" data-action="content"><span class="qico" style="color:#A88C70">✧</span><strong>Plan Content</strong><small>Save a content idea</small></button></div></section>
+   <section class="card"><div class="card-head"><div><h2 class="card-title">Financial Overview</h2><div class="card-kicker">A clear view of the money you manage.</div></div><button class="link-btn">Details →</button></div><div class="finance-total"><small>TOTAL MONEY MANAGED</small><strong id="totalMoney">Belum ada data</strong></div><div class="finance-grid"><div class="finance-item"><div class="label"><i class="dot" style="background:var(--rose)"></i>Uang Pribadi</div><strong>Belum ada data</strong><small>Personal accounts</small></div><div class="finance-item"><div class="label"><i class="dot" style="background:var(--beige)"></i>Uang Bersama</div><strong>Belum ada data</strong><small>Household funds</small></div><div class="finance-item"><div class="label"><i class="dot"></i>Uang Bisnis</div><strong>Belum ada data</strong><small>Business balances</small></div><div class="finance-item"><div class="label"><i class="dot" style="background:#A69ABF"></i>Tabungan</div><strong>Belum ada data</strong><small>Savings allocation</small></div></div><div class="cashflow"><div class="cashflow-head"><span>Cashflow Summary</span><span style="color:var(--muted);font-weight:400">This month</span></div><div class="cashflow-empty">Belum ada transaksi untuk diringkas.</div></div></section>
+   <section class="card"><div class="card-head"><div><h2 class="card-title">Coming Up</h2><div class="card-kicker">Deadlines, reminders & important dates.</div></div><button class="link-btn">View all →</button></div><div class="empty"><b>Nothing coming up yet.</b>Your upcoming tasks and reminders will appear here.</div></section>
   </div>
-
-  <h2 class="section-title">My Overview</h2>
-  <section class="overview">
-    <div class="overview-card personal">
-      <span>Uang Pribadi</span><h3 id="personalBalance">Rp0</h3>
-    </div>
-    <div class="overview-card household">
-      <span>Uang Bersama</span><h3 id="householdBalance">Rp0</h3>
-    </div>
-    <div class="overview-card business">
-      <span>Uang Bisnis</span><h3 id="businessBalance">Rp0</h3>
-    </div>
-    <div class="overview-card savings">
-      <span>Tabungan</span><h3 id="savingsBalance">Rp0</h3>
-    </div>
-  </section>
-
-  <h2 class="section-title">Quick Actions</h2>
-  <section class="quick-actions">
-    <button class="action" onclick="openForm('finance')">
-      <strong>＋ Pemasukan</strong><small>Catat uang masuk</small>
-    </button>
-    <button class="action" onclick="openForm('finance','expense')">
-      <strong>－ Pengeluaran</strong><small>Catat uang keluar</small>
-    </button>
-    <button class="action" onclick="showPage('journal')">
-      <strong>♡ Journal</strong><small>Tulis cerita hari ini</small>
-    </button>
-    <button class="action" onclick="showPage('life')">
-      <strong>✧ My Planner</strong><small>Atur aktivitas</small>
-    </button>
-  </section>
-
-  <h2 class="section-title">My Space</h2>
-  <section class="modules">
-    <button class="module" onclick="showPage('journal')">
-      <div class="symbol">♡</div><strong>My Journal</strong>
-      <small>Thoughts, feelings & memories</small>
-    </button>
-    <button class="module" onclick="showPage('life')">
-      <div class="symbol">✧</div><strong>My Life</strong>
-      <small>Plans, habits & goals</small>
-    </button>
-    <button class="module" onclick="showPage('business')">
-      <div class="symbol">⌂</div><strong>My Business</strong>
-      <small>Projects & customers</small>
-    </button>
-    <button class="module" onclick="showPage('finance')">
-      <div class="symbol">♡</div><strong>My Finance</strong>
-      <small>Money & financial records</small>
-    </button>
-    <button class="module" onclick="showPage('archive')">
-      <div class="symbol">▤</div><strong>My Archive</strong>
-      <small>Notes, ideas & documents</small>
-    </button>
-    <button class="module" onclick="showPage('archive')">
-      <div class="symbol">☼</div><strong>My Memories</strong>
-      <small>Little moments of life</small>
-    </button>
-  </section>
+ </div>
 </main>
-
-<section id="journalPage" class="page">
-  <button class="back" onclick="showPage('home')">← Back Home</button>
-  <h2>My Journal ♡</h2>
-  <p class="description">Thoughts, feelings and little moments of your life.</p>
-  <div class="toolbar">
-    <button class="primary" onclick="openForm('journal')">＋ Write Journal</button>
-  </div>
-  <div id="journalRecords" class="records"></div>
-</section>
-
-<section id="lifePage" class="page">
-  <button class="back" onclick="showPage('home')">← Back Home</button>
-  <h2>My Life ✧</h2>
-  <p class="description">Tasks, plans, habits and personal goals.</p>
-  <div class="toolbar">
-    <button class="primary" onclick="openForm('life')">＋ Add Activity</button>
-  </div>
-  <div id="lifeRecords" class="records"></div>
-</section>
-
-<section id="businessPage" class="page">
-  <button class="back" onclick="showPage('home')">← Back Home</button>
-  <h2>My Business ⌂</h2>
-  <p class="description">Manage your business units, customers and orders.</p>
-  <div class="toolbar">
-    <button class="primary" onclick="openForm('business')">＋ Add Business Data</button>
-  </div>
-  <div id="businessRecords" class="records"></div>
-</section>
-
-<section id="financePage" class="page">
-  <button class="back" onclick="showPage('home')">← Back Home</button>
-  <h2>My Finance ♡</h2>
-  <p class="description">Your money, organized with care.</p>
-  <div class="toolbar">
-    <button class="primary" onclick="openForm('finance')">＋ Add Transaction</button>
-  </div>
-  <div id="financeRecords" class="records"></div>
-</section>
-
-<section id="archivePage" class="page">
-  <button class="back" onclick="showPage('home')">← Back Home</button>
-  <h2>My Archive ▤</h2>
-  <p class="description">Keep your discussions, ideas, notes and documents.</p>
-  <div class="toolbar">
-    <button class="primary" onclick="openForm('archive')">＋ Add Archive</button>
-  </div>
-  <div id="archiveRecords" class="records"></div>
-</section>
-
+<nav class="mobile-nav"><button class="active"><span>⌂</span>Home</button><button><span>♡</span>Journal</button><button><span>▦</span>Life</button><button><span>▣</span>Business</button><button><span>☰</span>More</button></nav>
 </div>
-
-<button class="floating-add" onclick="openForm('finance')">＋ Quick Add</button>
-
-<nav class="bottom-nav">
-  <button class="selected" onclick="showPage('home')"><span>⌂</span>Home</button>
-  <button onclick="showPage('journal')"><span>♡</span>Journal</button>
-  <button onclick="showPage('life')"><span>✧</span>Life</button>
-  <button onclick="showPage('business')"><span>▣</span>Business</button>
-  <button onclick="showPage('finance')"><span>◉</span>Finance</button>
-</nav>
-
-<div class="modal" id="dataModal">
-  <div class="modal-content">
-    <h3 id="modalTitle">Add Data</h3>
-    <form id="dataForm">
-      <div id="formFields"></div>
-      <button class="submit" type="submit">Save Data</button>
-      <button class="cancel" type="button" onclick="closeForm()">Cancel</button>
-    </form>
-  </div>
-</div>
-
+<div class="modal" id="taskModal"><div class="modal-box"><h3>Add a little task</h3><form id="taskForm"><div class="field"><label>Task name</label><input id="taskName" required maxlength="100" placeholder="What would you like to do?"></div><div class="field"><label>Date</label><input id="taskDate" type="date" required></div><div class="field"><label>Category</label><select id="taskCategory"><option value="personal">Personal / My Life</option><option value="business">Business</option><option value="content">Content Planner</option><option value="finance">Finance</option></select></div><div class="modal-actions"><button type="button" class="ghost" id="cancelTask">Cancel</button><button type="submit" class="primary">Save task</button></div></form><div class="notice">This starter saves tasks in this browser only. It is not yet synced to a private database.</div></div></div>
 <script>
-const KEY = "ntaan_data_v2";
-
-let database = JSON.parse(localStorage.getItem(KEY) || "{}");
-
-["journal","life","business","finance","archive"].forEach(key=>{
-  if(!Array.isArray(database[key])) database[key]=[];
-});
-
-let currentModule = "";
-let editingId = null;
-
-function saveDatabase(){
-  localStorage.setItem(KEY,JSON.stringify(database));
-  renderAll();
-}
-
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
-}
-
-function rupiah(value){
-  return new Intl.NumberFormat("id-ID",{
-    style:"currency",currency:"IDR",maximumFractionDigits:0
-  }).format(value || 0);
-}
-
-function showDate(){
-  document.getElementById("todayDate").textContent =
-    new Date().toLocaleDateString("id-ID",{
-      weekday:"long",day:"numeric",month:"long",year:"numeric"
-    });
-}
-
-function showPage(name){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById(name+"Page").classList.add("active");
-
-  const navIndex={home:0,journal:1,life:2,business:3,finance:4};
-  document.querySelectorAll(".bottom-nav button").forEach((b,i)=>{
-    b.classList.toggle("selected",i===navIndex[name]);
-  });
-  renderAll();
-}
-
-function field(label,name,type="text",required=true,options=null){
-  let control="";
-  if(options){
-    control=`<select name="${name}" ${required?"required":""}>
-      ${options.map(o=>`<option value="${escapeHTML(o.value)}">${escapeHTML(o.label)}</option>`).join("")}
-    </select>`;
-  }else if(type==="textarea"){
-    control=`<textarea name="${name}" ${required?"required":""}></textarea>`;
-  }else{
-    control=`<input name="${name}" type="${type}" ${required?"required":""}>`;
-  }
-  return `<div class="field"><label>${label}</label>${control}</div>`;
-}
-
-function openForm(module,type=null,id=null){
-  currentModule=module;
-  editingId=id;
-  const old=id ? database[module].find(x=>x.id===id) : null;
-  const fields=document.getElementById("formFields");
-  let html="";
-
-  if(module==="journal"){
-    html+=field("Judul cerita","title");
-    html+=field("Tanggal","date","date");
-    html+=field("Mood","mood","text",true,[
-      {value:"Senang",label:"Senang"},
-      {value:"Baik",label:"Baik"},
-      {value:"Biasa saja",label:"Biasa saja"},
-      {value:"Sedih",label:"Sedih"},
-      {value:"Lelah",label:"Lelah"}
-    ]);
-    html+=field("Aktivitas","activity","text",false);
-    html+=field("Cerita","detail","textarea");
-  }
-
-  if(module==="life"){
-    html+=field("Nama kegiatan / tugas","title");
-    html+=field("Tanggal","date","date");
-    html+=field("Kategori","category","text",true,[
-      {value:"To-do",label:"To-do"},
-      {value:"Habit",label:"Habit"},
-      {value:"Goal",label:"Goal"},
-      {value:"Personal Project",label:"Personal Project"}
-    ]);
-    html+=field("Prioritas","priority","text",true,[
-      {value:"Normal",label:"Normal"},
-      {value:"Penting",label:"Penting"},
-      {value:"Urgent",label:"Urgent"}
-    ]);
-    html+=field("Catatan","detail","textarea",false);
-  }
-
-  if(module==="business"){
-    html+=field("Jenis data","kind","text",true,[
-      {value:"Unit Bisnis",label:"Unit Bisnis"},
-      {value:"Pelanggan",label:"Pelanggan"},
-      {value:"Pesanan",label:"Pesanan"},
-      {value:"Ide Bisnis",label:"Ide Bisnis"}
-    ]);
-    html+=field("Nama / Judul","title");
-    html+=field("Unit terkait","unit","text",false);
-    html+=field("Tanggal","date","date",false);
-    html+=field("Status","status","text",true,[
-      {value:"Baru",label:"Baru"},
-      {value:"Proses",label:"Proses"},
-      {value:"Selesai",label:"Selesai"},
-      {value:"Ditunda",label:"Ditunda"}
-    ]);
-    html+=field("Catatan","detail","textarea",false);
-  }
-
-  if(module==="finance"){
-    html+=field("Jenis transaksi","type","text",true,[
-      {value:"income",label:"Pemasukan"},
-      {value:"expense",label:"Pengeluaran"}
-    ]);
-    html+=field("Area keuangan","area","text",true,[
-      {value:"personal",label:"Uang Pribadi"},
-      {value:"household",label:"Uang Bersama"},
-      {value:"business",label:"Uang Bisnis"},
-      {value:"savings",label:"Tabungan"}
-    ]);
-    html+=field("Jumlah (Rp)","amount","number");
-    html+=field("Keterangan","title");
-    html+=field("Kategori","category","text",false);
-    html+=field("Tanggal","date","date");
-  }
-
-  if(module==="archive"){
-    html+=field("Judul","title");
-    html+=field("Kategori","category","text",true,[
-      {value:"Discussion Archive",label:"Discussion Archive"},
-      {value:"Memories",label:"Memories"},
-      {value:"Ideas & Notes",label:"Ideas & Notes"},
-      {value:"Documents",label:"Documents"}
-    ]);
-    html+=field("Tanggal","date","date");
-    html+=field("Isi catatan","detail","textarea");
-  }
-
-  fields.innerHTML=html;
-  document.getElementById("modalTitle").textContent=
-    old ? "Edit Data" : "Add "+module.charAt(0).toUpperCase()+module.slice(1);
-
-  const form=document.getElementById("dataForm");
-  Object.entries(old || {}).forEach(([key,value])=>{
-    const input=form.elements.namedItem(key);
-    if(input && value!==undefined) input.value=value;
-  });
-
-  if(!old){
-    const dateInput=form.elements.namedItem("date");
-    if(dateInput) dateInput.value=new Date().toISOString().slice(0,10);
-    const typeInput=form.elements.namedItem("type");
-    if(typeInput && type) typeInput.value=type;
-  }
-
-  document.getElementById("dataModal").classList.add("show");
-}
-
-function closeForm(){
-  document.getElementById("dataModal").classList.remove("show");
-  document.getElementById("dataForm").reset();
-  editingId=null;
-}
-
-document.getElementById("dataForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  const formData=new FormData(this);
-  const item=Object.fromEntries(formData.entries());
-
-  if(currentModule==="finance"){
-    item.amount=Number(item.amount);
-    if(!Number.isFinite(item.amount) || item.amount<=0){
-      alert("Jumlah transaksi harus lebih dari nol.");
-      return;
-    }
-  }
-
-  if(editingId){
-    const index=database[currentModule].findIndex(x=>x.id===editingId);
-    if(index!==-1) database[currentModule][index]={...database[currentModule][index],...item};
-  }else{
-    item.id=crypto.randomUUID();
-    item.createdAt=new Date().toISOString();
-    database[currentModule].push(item);
-  }
-
-  closeForm();
-  saveDatabase();
-});
-
-function deleteRecord(module,id){
-  if(!confirm("Yakin ingin menghapus data ini?")) return;
-  database[module]=database[module].filter(x=>x.id!==id);
-  saveDatabase();
-}
-
-function renderModule(module){
-  const target=document.getElementById(module+"Records");
-  const records=[...database[module]].sort((a,b)=>
-    (b.date||"").localeCompare(a.date||"")
-  );
-
-  if(!records.length){
-    target.innerHTML='<div class="empty">Belum ada data.<br>Tekan tombol tambah untuk mulai mencatat.</div>';
-    return;
-  }
-
-  target.innerHTML=records.map(item=>{
-    let meta=item.date||"";
-    if(module==="journal") meta+=" · "+(item.mood||"");
-    if(module==="life") meta+=" · "+(item.category||"");
-    if(module==="business") meta+=" · "+(item.kind||"")+" · "+(item.status||"");
-    if(module==="finance") meta+=" · "+(item.type==="income"?"Pemasukan":"Pengeluaran");
-    if(module==="archive") meta+=" · "+(item.category||"");
-
-    let detail=item.detail||"";
-    if(module==="journal") detail+="\nMood: "+(item.mood||"")+"\nAktivitas: "+(item.activity||"");
-    if(module==="life") detail+="\nPrioritas: "+(item.priority||"");
-    if(module==="business") detail+="\nUnit: "+(item.unit||"");
-    if(module==="finance") detail=(item.category||"Tanpa kategori")+" · "+rupiah(item.amount);
-    if(module==="archive") detail=item.detail||"";
-
-    const amount=module==="finance"
-      ? `<p style="color:${item.type==="income"?"#718E70":"#C17C89"};font-weight:bold">${item.type==="income"?"+":"-"}${rupiah(item.amount)}</p>`
-      : "";
-
-    return `<article class="record">
-      <div class="record-top">
-        <div>
-          <h3>${escapeHTML(item.title||"Tanpa judul")}</h3>
-          <small>${escapeHTML(meta)}</small>
-        </div>
-      </div>
-      ${amount}
-      <p>${escapeHTML(detail)}</p>
-      <div class="record-actions">
-        <button onclick="openForm('${module}',null,'${item.id}')">Edit</button>
-        <button onclick="deleteRecord('${module}','${item.id}')">Hapus</button>
-      </div>
-    </article>`;
-  }).join("");
-}
-
-function calculate(area){
-  return database.finance
-    .filter(x=>x.area===area)
-    .reduce((sum,x)=>sum+(x.type==="income"?x.amount:-x.amount),0);
-}
-
-function renderAll(){
-  ["journal","life","business","finance","archive"].forEach(renderModule);
-  document.getElementById("personalBalance").textContent=rupiah(calculate("personal"));
-  document.getElementById("householdBalance").textContent=rupiah(calculate("household"));
-  document.getElementById("businessBalance").textContent=rupiah(calculate("business"));
-  document.getElementById("savingsBalance").textContent=rupiah(calculate("savings"));
-}
-
-showDate();
-renderAll();
+const STORE='ntaan_home_tasks_v1';let tasks=[];try{tasks=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){tasks=[]}
+const today=new Date();today.setHours(0,0,0,0);let shown=new Date(today.getFullYear(),today.getMonth(),1);let selected=new Date(today);let view='month';
+const $=id=>document.getElementById(id);const pad=n=>String(n).padStart(2,'0');const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const same=(a,b)=>key(a)===key(b);const pretty=d=>d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('todayLabel').textContent=today.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+function save(){localStorage.setItem(STORE,JSON.stringify(tasks));render()}
+function renderCalendar(){ $('monthTitle').textContent=shown.toLocaleDateString('en-US',{month:'long',year:'numeric'});const start=new Date(shown);start.setDate(1-start.getDay());let count=view==='month'?42:view==='week'?7:1;if(view==='week'){start.setDate(selected.getDate()-selected.getDay())}if(view==='day'){start.setTime(selected.getTime())}let html='';for(let i=0;i<count;i++){let d=new Date(start);d.setDate(start.getDate()+i);let dayTasks=tasks.filter(t=>t.date===key(d));let cls=['day'];if(d.getMonth()!==shown.getMonth()&&view==='month')cls.push('muted');if(same(d,today))cls.push('today');if(same(d,selected))cls.push('selected');html+=`<button class="${cls.join(' ')}" data-date="${key(d)}"><span class="day-num">${d.getDate()}</span><span class="dots">${dayTasks.slice(0,4).map(t=>`<i class="dot ${t.category==='business'?'business':t.category==='content'?'content':t.category==='finance'?'finance':''}"></i>`).join('')}</span></button>`} $('calendarDays').innerHTML=html;$('calendarDays').style.gridTemplateColumns=view==='day'?'1fr':'repeat(7,minmax(0,1fr))';document.querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{selected=new Date(b.dataset.date+'T00:00:00');if(view==='day')shown=new Date(selected.getFullYear(),selected.getMonth(),1);render()}));document.querySelector('.weekdays').style.display=view==='day'?'none':'grid';}
+function renderAgenda(){ $('agendaDate').textContent=pretty(selected);let list=tasks.filter(t=>t.date===key(selected));if(!list.length){$('agendaList').className='empty';$('agendaList').innerHTML='<b>Your day is open.</b>No activities scheduled for this date yet.';return}$('agendaList').className='task-list';$('agendaList').innerHTML=list.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-check="${t.id}"><div class="task-copy"><strong>${safe(t.name)}</strong><small>${t.category==='business'?'My Business':t.category==='content'?'My Content Planner':t.category==='finance'?'My Finance':'My Life'}</small></div><button class="link-btn" data-delete="${t.id}">Remove</button></div>`).join('');bindTaskButtons()}
+function renderToday(){let list=tasks.filter(t=>t.date===key(today));$('todayTasks').innerHTML=list.length?list.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-check="${t.id}"><div class="task-copy"><strong>${safe(t.name)}</strong><small>${t.category==='business'?'My Business':t.category==='content'?'My Content Planner':t.category==='finance'?'My Finance':'My Life'}</small></div></div>`).join(''):'<div class="empty"><b>No tasks for today yet.</b>Add a task from the calendar or use the button above.</div>';bindTaskButtons();let done=list.filter(t=>t.done).length;$('progressCount').textContent=`${done} / ${list.length} done`;$('progressTitle').textContent=list.length?(done===list.length?'Lovely work, Intan!':'Your day, at your pace.'):'Your day, at your pace.';$('progressSub').textContent=list.length?'Every little step counts.':'Add a task to start your daily progress.';$('progressBar').style.width=list.length?`${done/list.length*100}%`:'0%'}
+function bindTaskButtons(){document.querySelectorAll('[data-check]').forEach(el=>el.addEventListener('change',()=>{let t=tasks.find(x=>x.id===el.dataset.check);if(t)t.done=el.checked;save()}));document.querySelectorAll('[data-delete]').forEach(el=>el.addEventListener('click',()=>{tasks=tasks.filter(x=>x.id!==el.dataset.delete);save()}))}
+function render(){renderCalendar();renderAgenda();renderToday()}
+function openModal(date=selected){$('taskDate').value=key(date);$('taskModal').classList.add('open');$('taskName').focus()}function closeModal(){$('taskModal').classList.remove('open');$('taskForm').reset()}
+$('prevMonth').onclick=()=>{shown.setMonth(shown.getMonth()-1);render()};$('nextMonth').onclick=()=>{shown.setMonth(shown.getMonth()+1);render()};$('todayBtn').onclick=()=>{selected=new Date(today);shown=new Date(today.getFullYear(),today.getMonth(),1);render()};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('addTask').onclick=()=>{let name=$('quickTask').value.trim();if(!name)return;tasks.push({id:crypto.randomUUID(),name,date:key(selected),category:'personal',done:false});$('quickTask').value='';save()};$('quickTask').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});$('addToday').onclick=()=>openModal(today);$('cancelTask').onclick=closeModal;$('taskModal').addEventListener('click',e=>{if(e.target===$('taskModal'))closeModal()});$('taskForm').onsubmit=e=>{e.preventDefault();tasks.push({id:crypto.randomUUID(),name:$('taskName').value.trim(),date:$('taskDate').value,category:$('taskCategory').value,done:false});closeModal();save()};document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{let a=b.dataset.action;if(a==='journal'||a==='content'){alert('Modul '+(a==='journal'?'My Journal':'My Content Planner')+' akan dihubungkan pada tahap modul berikutnya.')}else{alert('My Finance akan dihubungkan setelah database keuangan dibuat.')}});
+render();
 </script>
-</body>
-</html>
+</body></html>
